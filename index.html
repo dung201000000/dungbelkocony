@@ -374,6 +374,10 @@
     (() => {
       "use strict";
 
+<<<<<<< HEAD
+     
+=======
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
       const THEMES = [
         {
           id: "classic",
@@ -389,11 +393,19 @@
           starOuter: "rgba(255, 164, 52, 0)",
           floorGlow: "rgba(255, 206, 118, 0.18)",
           palette: [
+<<<<<<< HEAD
+            "#15b874", 
+            "#2ee59d", 
+            "#f5cf73", 
+            "#e8384f", 
+            "#fff8e7"  
+=======
             "#15b874",
             "#2ee59d",
             "#f5cf73",
             "#e8384f",
             "#fff8e7"
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
           ],
           weights: [0.34, 0.18, 0.22, 0.14, 0.12],
           dustColors: ["#fff6d4", "#ffd97d", "#74f2be", "#ff758a"]
@@ -412,11 +424,19 @@
           starOuter: "rgba(255, 180, 56, 0)",
           floorGlow: "rgba(255, 212, 120, 0.22)",
           palette: [
+<<<<<<< HEAD
+            "#ffca54", 
+            "#ffe699", 
+            "#e69c2e", 
+            "#b96f24", 
+            "#fffdf2"  
+=======
             "#ffca54",
             "#ffe699",
             "#e69c2e",
             "#b96f24",
             "#fffdf2"
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
           ],
           weights: [0.34, 0.24, 0.20, 0.08, 0.14],
           dustColors: ["#fffbe0", "#ffd86b", "#ffb547", "#ffffff"]
@@ -435,11 +455,19 @@
           starOuter: "rgba(88, 185, 255, 0)",
           floorGlow: "rgba(130, 212, 255, 0.2)",
           palette: [
+<<<<<<< HEAD
+            "#43baff", 
+            "#8ce6ff", 
+            "#3c6df0", 
+            "#d2e9ff", 
+            "#ffffff" 
+=======
             "#43baff",
             "#8ce6ff",
             "#3c6df0",
             "#d2e9ff",
             "#ffffff"
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
           ],
           weights: [0.30, 0.24, 0.16, 0.16, 0.14],
           dustColors: ["#ffffff", "#b8f0ff", "#6ecbff", "#9cb9ff"]
@@ -448,6 +476,10 @@
 
       let currentThemeIndex = 0;
 
+<<<<<<< HEAD
+     
+=======
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
       const canvas = document.getElementById("scene");
       const ctx = canvas.getContext("2d", { alpha: false });
 
@@ -526,6 +558,10 @@
         snowSprite = createGlowSprite("#eef6ff", false);
         starGlowSprite = createStarHaloSprite(theme);
 
+<<<<<<< HEAD
+    
+=======
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
         bgGradientCache = ctx.createRadialGradient(
           width * 0.5,
           height * 0.46,
@@ -573,6 +609,10 @@
         return 0;
       }
 
+<<<<<<< HEAD
+ 
+=======
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
       let bgStars = [];
 
       function initBackgroundStars() {
@@ -590,6 +630,10 @@
         }
       }
 
+<<<<<<< HEAD
+ 
+=======
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
       const treeParticles = [];
       const baseRings = [];
 
@@ -598,6 +642,10 @@
         baseRings.length = 0;
         const theme = THEMES[currentThemeIndex];
 
+<<<<<<< HEAD
+    
+=======
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
         const spiralArms = 3;
         const perArm = 330;
         const turns = 6.2;
@@ -605,21 +653,40 @@
         for (let arm = 0; arm < spiralArms; arm++) {
           const armOffset = (arm / spiralArms) * Math.PI * 2;
           for (let i = 0; i < perArm; i++) {
+<<<<<<< HEAD
+            const t = i / (perArm - 1); 
+=======
             const t = i / (perArm - 1);
             const heightNorm = Math.pow(t, 0.92);
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
             const coneEnvelope = Math.pow(1 - heightNorm, 0.96);
             const boughWave = 1 + 0.08 * Math.sin(heightNorm * Math.PI * 12);
             const jitterR = (Math.random() - 0.5) * 0.14 * coneEnvelope;
             const angle = armOffset + heightNorm * Math.PI * 2 * turns + (Math.random() - 0.5) * 0.14;
             const radialNorm = Math.max(0.01, coneEnvelope * boughWave + jitterR);
+<<<<<<< HEAD
+=======
 
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
             let colorIdx;
             if (arm === 0 && i % 4 === 0) {
+<<<<<<< HEAD
+              colorIdx = 2; 
+=======
               colorIdx = 2;
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
             } else if (arm === 1 && i % 5 === 0) {
+<<<<<<< HEAD
+              colorIdx = 3; 
+=======
               colorIdx = 3;
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
             } else if (i % 13 === 0) {
+<<<<<<< HEAD
+              colorIdx = 4; 
+=======
               colorIdx = 4;
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
             } else {
               colorIdx = pickColorIndex(theme.weights);
             }
@@ -637,7 +704,10 @@
             });
           }
         }
+<<<<<<< HEAD
+=======
 
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
         const counterCount = 310;
         for (let i = 0; i < counterCount; i++) {
           const t = i / (counterCount - 1);
@@ -659,7 +729,10 @@
             kind: "garland"
           });
         }
+<<<<<<< HEAD
+=======
 
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
         const innerCount = 380;
         for (let i = 0; i < innerCount; i++) {
           const heightNorm = Math.pow(Math.random(), 1.15) * 0.96;
@@ -681,6 +754,10 @@
           });
         }
 
+<<<<<<< HEAD
+
+=======
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
         const ornamentCount = 72;
         for (let i = 0; i < ornamentCount; i++) {
           const heightNorm = 0.05 + Math.random() * 0.82;
@@ -701,6 +778,10 @@
           });
         }
 
+<<<<<<< HEAD
+       
+=======
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
         const ringCount = 70;
         for (let i = 0; i < ringCount; i++) {
           const angle = (i / ringCount) * Math.PI * 2;
@@ -753,7 +834,10 @@
           phase: Math.random() * Math.PI * 2
         };
       }
+<<<<<<< HEAD
+=======
 
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
       const pointer = {
         active: false,
         x: 0,
@@ -834,6 +918,10 @@
         pointer.normY = 0;
       });
 
+<<<<<<< HEAD
+     
+=======
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
       function drawBackgroundAndStars(time) {
         ctx.globalCompositeOperation = "source-over";
         ctx.fillStyle = bgGradientCache;
@@ -889,6 +977,10 @@
         const pulse = 0.92 + 0.1 * Math.sin(time * 2.8) + 0.04 * Math.sin(time * 6.3);
         const haloSize = outerR * 8.6 * pulse;
 
+<<<<<<< HEAD
+  
+=======
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
         ctx.globalCompositeOperation = "lighter";
         ctx.globalAlpha = 0.92;
         ctx.drawImage(starGlowSprite, -haloSize * 0.5, -haloSize * 0.5, haloSize, haloSize);
@@ -992,7 +1084,11 @@
           const p = treeParticles[i];
           const bob = Math.sin(time * 1.4 + p.twinklePhase) * p.floatAmp;
           const yNorm = p.yNorm + bob;
+<<<<<<< HEAD
+          const localY = (0.5 - yNorm) * treeHeight; 
+=======
           const localY = (0.5 - yNorm) * treeHeight;
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
           const radius = p.rNorm * treeMaxRadius;
           const angle = p.baseAngle + rotationAngle;
 
@@ -1002,6 +1098,10 @@
 
           const rx = x * cosTiltY - y * sinTiltY;
           const ry0 = x * sinTiltY + y * cosTiltY;
+<<<<<<< HEAD
+
+=======
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
           const ry = ry0 * cosTiltX - z * sinTiltX;
           const rz = ry0 * sinTiltX + z * cosTiltX;
 
@@ -1020,6 +1120,10 @@
 
         projectedList.sort((a, b) => b.rz - a.rz);
 
+<<<<<<< HEAD
+  
+=======
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
         ctx.globalCompositeOperation = "lighter";
         for (let i = 0; i < projectedList.length; i++) {
           const item = projectedList[i];
@@ -1051,6 +1155,10 @@
           );
         }
 
+<<<<<<< HEAD
+       
+=======
+>>>>>>> 8d2ab05557172e1b45f394aa96671e365b7eb44d
         ctx.globalAlpha = 0.16;
         const trunkGrad = ctx.createLinearGradient(treeCenterX, treeBaseY - treeHeight * 0.24, treeCenterX, treeBaseY + 4);
         trunkGrad.addColorStop(0, "rgba(255, 210, 120, 0)");
@@ -1361,5 +1469,5 @@
   </script>
 </body>
 </html>
-
+//tớ vẫn rất thích cô ấy phải làm sao đây dù cho cô ấy đã từ chối nhưng vẫn ko thể quên đi đc :(
 ```
