@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Chúc các bạn 11A10 Giáng sinh vui vẻ</title>
+  <title>Chúc các bạn 11A10 Giáng sinh vui vẻ by dungbel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
@@ -47,7 +48,6 @@
       cursor: crosshair;
     }
 
-    /* Subtle top vignette for crisp title readability */
     .vignette {
       position: fixed;
       inset: 0;
@@ -58,7 +58,6 @@
         radial-gradient(circle at 50% 50%, transparent 55%, rgba(2, 4, 10, 0.6) 100%);
     }
 
-    /* Headpage */
     .headpage {
       position: fixed;
       top: max(18px, env(safe-area-inset-top, 18px));
@@ -168,7 +167,6 @@
       100% { opacity: 0.95; }
     }
 
-    /* Glassmorphism controls */
     .controls {
       position: fixed;
       right: max(16px, env(safe-area-inset-right, 16px));
@@ -337,7 +335,7 @@
   <div class="vignette" aria-hidden="true"></div>
 
   <header class="headpage">
-    <div class="headpage-eyebrow">Merry Christmas &amp; Happy Holidays</div>
+    <div class="headpage-eyebrow">Merry Christmas By dungbel</div>
     <h1 class="headpage-title">Chúc các bạn 11A10 Giáng sinh vui vẻ</h1>
     <div class="headpage-divider" aria-hidden="true">
       <span class="line"></span>
@@ -376,9 +374,6 @@
     (() => {
       "use strict";
 
-      /* =====================================================================
-         1. Themes Definition
-         ===================================================================== */
       const THEMES = [
         {
           id: "classic",
@@ -394,11 +389,11 @@
           starOuter: "rgba(255, 164, 52, 0)",
           floorGlow: "rgba(255, 206, 118, 0.18)",
           palette: [
-            "#15b874", // Emerald green
-            "#2ee59d", // Luminous jade
-            "#f5cf73", // Champagne gold
-            "#e8384f", // Ruby red
-            "#fff8e7"  // Warm white accent
+            "#15b874",
+            "#2ee59d",
+            "#f5cf73",
+            "#e8384f",
+            "#fff8e7"
           ],
           weights: [0.34, 0.18, 0.22, 0.14, 0.12],
           dustColors: ["#fff6d4", "#ffd97d", "#74f2be", "#ff758a"]
@@ -417,11 +412,11 @@
           starOuter: "rgba(255, 180, 56, 0)",
           floorGlow: "rgba(255, 212, 120, 0.22)",
           palette: [
-            "#ffca54", // Royal gold
-            "#ffe699", // Champagne cream
-            "#e69c2e", // Warm amber
-            "#b96f24", // Antique bronze
-            "#fffdf2"  // Ivory white
+            "#ffca54",
+            "#ffe699",
+            "#e69c2e",
+            "#b96f24",
+            "#fffdf2"
           ],
           weights: [0.34, 0.24, 0.20, 0.08, 0.14],
           dustColors: ["#fffbe0", "#ffd86b", "#ffb547", "#ffffff"]
@@ -440,11 +435,11 @@
           starOuter: "rgba(88, 185, 255, 0)",
           floorGlow: "rgba(130, 212, 255, 0.2)",
           palette: [
-            "#43baff", // Glacier blue
-            "#8ce6ff", // Cyan ice
-            "#3c6df0", // Sapphire blue
-            "#d2e9ff", // Pale frost
-            "#ffffff"  // Pure snow white
+            "#43baff",
+            "#8ce6ff",
+            "#3c6df0",
+            "#d2e9ff",
+            "#ffffff"
           ],
           weights: [0.30, 0.24, 0.16, 0.16, 0.14],
           dustColors: ["#ffffff", "#b8f0ff", "#6ecbff", "#9cb9ff"]
@@ -453,9 +448,6 @@
 
       let currentThemeIndex = 0;
 
-      /* =====================================================================
-         2. Canvas Setup & Offscreen Glow Sprite Cache (60fps Performance)
-         ===================================================================== */
       const canvas = document.getElementById("scene");
       const ctx = canvas.getContext("2d", { alpha: false });
 
@@ -468,7 +460,6 @@
       let treeHeight = 420;
       let treeMaxRadius = 185;
 
-      // Pre-rendered radial glow sprites for current theme (avoids per-particle gradients)
       const spriteSize = 64;
       let colorSprites = [];
       let snowSprite = null;
@@ -535,7 +526,6 @@
         snowSprite = createGlowSprite("#eef6ff", false);
         starGlowSprite = createStarHaloSprite(theme);
 
-        // Update background gradient cache
         bgGradientCache = ctx.createRadialGradient(
           width * 0.5,
           height * 0.46,
@@ -573,9 +563,6 @@
         initSnow();
       }
 
-      /* =====================================================================
-         3. Weighted Color Picker
-         ===================================================================== */
       function pickColorIndex(weights) {
         const r = Math.random();
         let sum = 0;
@@ -586,9 +573,6 @@
         return 0;
       }
 
-      /* =====================================================================
-         4. Background Stars
-         ===================================================================== */
       let bgStars = [];
 
       function initBackgroundStars() {
@@ -606,9 +590,6 @@
         }
       }
 
-      /* =====================================================================
-         5. Christmas Tree Particles (~1,820 luminous 3D particles)
-         ===================================================================== */
       const treeParticles = [];
       const baseRings = [];
 
@@ -617,7 +598,6 @@
         baseRings.length = 0;
         const theme = THEMES[currentThemeIndex];
 
-        // A. Triple Spiral Ribbons (990 particles — primary luminous silhouette)
         const spiralArms = 3;
         const perArm = 330;
         const turns = 6.2;
@@ -625,24 +605,21 @@
         for (let arm = 0; arm < spiralArms; arm++) {
           const armOffset = (arm / spiralArms) * Math.PI * 2;
           for (let i = 0; i < perArm; i++) {
-            const t = i / (perArm - 1); // 0 = base, 1 = tip
-            // Slightly denser toward the lower-middle so cone looks full & lush
+            const t = i / (perArm - 1);
             const heightNorm = Math.pow(t, 0.92);
             const coneEnvelope = Math.pow(1 - heightNorm, 0.96);
-            // Gentle scalloped pine bough wave
             const boughWave = 1 + 0.08 * Math.sin(heightNorm * Math.PI * 12);
             const jitterR = (Math.random() - 0.5) * 0.14 * coneEnvelope;
             const angle = armOffset + heightNorm * Math.PI * 2 * turns + (Math.random() - 0.5) * 0.14;
             const radialNorm = Math.max(0.01, coneEnvelope * boughWave + jitterR);
 
-            // Distribute colors nicely along spiral ribbons
             let colorIdx;
             if (arm === 0 && i % 4 === 0) {
-              colorIdx = 2; // Champagne gold accent ribbon
+              colorIdx = 2;
             } else if (arm === 1 && i % 5 === 0) {
-              colorIdx = 3; // Ruby red accent ribbon
+              colorIdx = 3;
             } else if (i % 13 === 0) {
-              colorIdx = 4; // Crisp white sparkle
+              colorIdx = 4;
             } else {
               colorIdx = pickColorIndex(theme.weights);
             }
@@ -661,7 +638,6 @@
           }
         }
 
-        // B. Secondary Counter-Spiral Shimmer Garland (310 particles)
         const counterCount = 310;
         for (let i = 0; i < counterCount; i++) {
           const t = i / (counterCount - 1);
@@ -684,7 +660,6 @@
           });
         }
 
-        // C. Inner Volumetric Fairy Lights & Pine Glow (380 particles)
         const innerCount = 380;
         for (let i = 0; i < innerCount; i++) {
           const heightNorm = Math.pow(Math.random(), 1.15) * 0.96;
@@ -706,12 +681,11 @@
           });
         }
 
-        // D. Festive Glowing Ornaments (72 larger jewel lights nestled on outer shell)
         const ornamentCount = 72;
         for (let i = 0; i < ornamentCount; i++) {
           const heightNorm = 0.05 + Math.random() * 0.82;
           const rNorm = Math.pow(1 - heightNorm, 0.95) * (0.94 + Math.random() * 0.1);
-          const angle = i * 2.39996 + Math.random() * 0.35; // Golden angle distribution
+          const angle = i * 2.39996 + Math.random() * 0.35;
           const colorIdx = i % 3 === 0 ? 3 : i % 3 === 1 ? 2 : 4;
 
           treeParticles.push({
@@ -727,7 +701,6 @@
           });
         }
 
-        // E. Luminous Halo Dust Rings around the tree base (70 particles)
         const ringCount = 70;
         for (let i = 0; i < ringCount; i++) {
           const angle = (i / ringCount) * Math.PI * 2;
@@ -743,9 +716,6 @@
         }
       }
 
-      /* =====================================================================
-         6. 3-Layer Depth Snow System (Far, Mid, Near)
-         ===================================================================== */
       let snowflakes = [];
 
       function initSnow() {
@@ -754,9 +724,9 @@
         for (let i = 0; i < total; i++) {
           const roll = Math.random();
           let layer;
-          if (roll < 0.5) layer = 0; // Far
-          else if (roll < 0.84) layer = 1; // Mid
-          else layer = 2; // Near
+          if (roll < 0.5) layer = 0;
+          else if (roll < 0.84) layer = 1;
+          else layer = 2;
 
           snowflakes.push(createSnowflake(layer, true));
         }
@@ -784,9 +754,6 @@
         };
       }
 
-      /* =====================================================================
-         7. Interactive Mouse / Touch Tilt & Stardust Trail
-         ===================================================================== */
       const pointer = {
         active: false,
         x: 0,
@@ -867,15 +834,11 @@
         pointer.normY = 0;
       });
 
-      /* =====================================================================
-         8. Drawing Helpers (3D Tree, Top 5-Pointed Star, Floor Reflection)
-         ===================================================================== */
       function drawBackgroundAndStars(time) {
         ctx.globalCompositeOperation = "source-over";
         ctx.fillStyle = bgGradientCache;
         ctx.fillRect(0, 0, width, height);
 
-        // Soft atmospheric aura behind the tree
         const theme = THEMES[currentThemeIndex];
         const auraR = Math.max(treeMaxRadius * 2.1, 220);
         const auraY = treeBaseY - treeHeight * 0.52;
@@ -886,7 +849,6 @@
         ctx.fillStyle = auraGrad;
         ctx.fillRect(treeCenterX - auraR, auraY - auraR, auraR * 2, auraR * 2);
 
-        // Distant twinkling night sky stars
         for (let i = 0; i < bgStars.length; i++) {
           const s = bgStars[i];
           const tw = 0.45 + 0.55 * Math.sin(time * s.speed + s.phase);
@@ -927,12 +889,10 @@
         const pulse = 0.92 + 0.1 * Math.sin(time * 2.8) + 0.04 * Math.sin(time * 6.3);
         const haloSize = outerR * 8.6 * pulse;
 
-        // Warm radiant halo
         ctx.globalCompositeOperation = "lighter";
         ctx.globalAlpha = 0.92;
         ctx.drawImage(starGlowSprite, -haloSize * 0.5, -haloSize * 0.5, haloSize, haloSize);
 
-        // Rotating delicate light rays
         ctx.save();
         ctx.rotate(time * 0.22);
         ctx.strokeStyle = theme.starMid;
@@ -948,7 +908,6 @@
         }
         ctx.restore();
 
-        // Crisp glowing 5-pointed star geometry
         const drawStarPath = (rOut, rIn) => {
           ctx.beginPath();
           for (let i = 0; i < 10; i++) {
@@ -962,13 +921,11 @@
           ctx.closePath();
         };
 
-        // Soft outer golden fill
         ctx.globalAlpha = 0.72;
         ctx.fillStyle = theme.starMid;
         drawStarPath(outerR * 1.24 * pulse, innerR * 1.24 * pulse);
         ctx.fill();
 
-        // Bright white-gold core
         ctx.globalCompositeOperation = "source-over";
         ctx.globalAlpha = 1;
         const grad = ctx.createRadialGradient(0, 0, outerR * 0.08, 0, 0, outerR * 1.05);
@@ -982,7 +939,6 @@
         ctx.restore();
       }
 
-      // Reusable projection array to minimize GC pauses
       const projectedList = [];
 
       function renderTree(time, rotationAngle, tiltX, tiltY) {
@@ -993,7 +949,6 @@
         const cosTiltY = Math.cos(tiltY);
         const sinTiltY = Math.sin(tiltY);
 
-        // Floor glow reflection ellipse
         const floorRx = treeMaxRadius * 1.65;
         const floorRy = Math.max(22, treeMaxRadius * 0.28);
         ctx.save();
@@ -1010,7 +965,6 @@
         ctx.fill();
         ctx.restore();
 
-        // Luminous base rings
         ctx.globalCompositeOperation = "lighter";
         for (let i = 0; i < baseRings.length; i++) {
           const ring = baseRings[i];
@@ -1031,7 +985,6 @@
           ctx.drawImage(colorSprites[ring.colorIdx], sx - drawR, sy - drawR, drawR * 2, drawR * 2);
         }
 
-        // Project all tree particles in 3D space
         projectedList.length = 0;
         const halfH = treeHeight * 0.5;
 
@@ -1039,19 +992,16 @@
           const p = treeParticles[i];
           const bob = Math.sin(time * 1.4 + p.twinklePhase) * p.floatAmp;
           const yNorm = p.yNorm + bob;
-          const localY = (0.5 - yNorm) * treeHeight; // center tree around its midpoint for natural tilting
+          const localY = (0.5 - yNorm) * treeHeight;
           const radius = p.rNorm * treeMaxRadius;
           const angle = p.baseAngle + rotationAngle;
 
-          // Base coordinates around vertical axis
           let x = Math.cos(angle) * radius;
           let z = Math.sin(angle) * radius;
           let y = localY;
 
-          // Slight horizontal sway tilt (Z rotation) from pointer X
           const rx = x * cosTiltY - y * sinTiltY;
           const ry0 = x * sinTiltY + y * cosTiltY;
-          // Gentle vertical pitch tilt (X rotation) from pointer Y
           const ry = ry0 * cosTiltX - z * sinTiltX;
           const rz = ry0 * sinTiltX + z * cosTiltX;
 
@@ -1068,10 +1018,8 @@
           });
         }
 
-        // Sort back-to-front for crisp depth perception
         projectedList.sort((a, b) => b.rz - a.rz);
 
-        // Render particles with additive blending ('lighter') for luminous bloom
         ctx.globalCompositeOperation = "lighter";
         for (let i = 0; i < projectedList.length; i++) {
           const item = projectedList[i];
@@ -1103,7 +1051,6 @@
           );
         }
 
-        // Subtle delicate golden stem core shimmer inside bottom of tree
         ctx.globalAlpha = 0.16;
         const trunkGrad = ctx.createLinearGradient(treeCenterX, treeBaseY - treeHeight * 0.24, treeCenterX, treeBaseY + 4);
         trunkGrad.addColorStop(0, "rgba(255, 210, 120, 0)");
@@ -1111,7 +1058,6 @@
         ctx.fillStyle = trunkGrad;
         ctx.fillRect(treeCenterX - 3.5 * treeScale, treeBaseY - treeHeight * 0.24, 7 * treeScale, treeHeight * 0.25);
 
-        // Project top star position matching tree tilt
         const starLocalY = -halfH - 12 * treeScale;
         const srx = -starLocalY * sinTiltY;
         const sry0 = starLocalY * cosTiltY;
@@ -1161,9 +1107,6 @@
         ctx.globalAlpha = 1;
       }
 
-      /* =====================================================================
-         9. Main Animation Loop (Smooth 60fps with delta-time clamping)
-         ===================================================================== */
       let lastTime = performance.now();
       let elapsed = 0;
       let rotationAngle = 0;
@@ -1173,18 +1116,16 @@
         lastTime = now;
         elapsed += dt;
 
-        // Smoothly ease pointer tilt values
         const targetX = pointer.active ? pointer.normX : 0;
         const targetY = pointer.active ? pointer.normY : 0;
         const ease = 1 - Math.exp(-4.5 * dt);
         pointer.smoothX += (targetX - pointer.smoothX) * ease;
         pointer.smoothY += (targetY - pointer.smoothY) * ease;
 
-        // Dynamic rotation speed gently influenced by horizontal pointer position
         const spinSpeed = 0.42 + pointer.smoothX * 0.48;
         rotationAngle += spinSpeed * dt;
 
-        const tiltX = -0.14 + pointer.smoothY * 0.12; // Classic slight downward perspective
+        const tiltX = -0.14 + pointer.smoothY * 0.12;
         const tiltY = pointer.smoothX * 0.085;
         const wind = 14 + Math.sin(elapsed * 0.35) * 16 + pointer.smoothX * 26;
 
@@ -1197,9 +1138,6 @@
         requestAnimationFrame(frame);
       }
 
-      /* =====================================================================
-         10. Web Audio API Music Box ("We Wish You a Merry Christmas")
-         ===================================================================== */
       const NOTE_FREQ = {
         R: 0,
         G4: 392.00,
@@ -1211,7 +1149,6 @@
         F5: 698.46,
         G5: 783.99,
         A5: 880.00,
-        // Warm music-box bass accompaniment
         C4: 261.63,
         D4: 293.66,
         E4: 329.63,
@@ -1219,7 +1156,6 @@
         G3: 196.00
       };
 
-      // [note, beats, optional bass harmony]
       const MELODY = [
         ["G4", 1, "C4"],
         ["C5", 1, "C4"], ["C5", 0.5, null], ["D5", 0.5, null], ["C5", 0.5, null], ["B4", 0.5, null],
@@ -1231,7 +1167,6 @@
         ["A4", 1, "F4"], ["D5", 1, "G3"], ["B4", 1, "G3"],
         ["C5", 2, "C4"], ["R", 1, null],
 
-        // Second phrase: "Good tidings we bring to you and your kin..."
         ["G4", 1, "C4"],
         ["C5", 1, "C4"], ["C5", 1, null], ["C5", 1, null],
         ["B4", 2, "G3"], ["B4", 1, null],
@@ -1250,7 +1185,7 @@
       let scheduleTimer = null;
       let melodyIndex = 0;
       let nextNoteTime = 0;
-      const BEAT_DURATION = 0.44; // ~136 BPM soothing waltz feel
+      const BEAT_DURATION = 0.44;
 
       function initAudio() {
         if (audioCtx) return;
@@ -1262,7 +1197,6 @@
         masterGain.gain.value = 0.28;
         masterGain.connect(audioCtx.destination);
 
-        // Soft stereo echo / shimmer tail mimicking a wooden music box resonance
         const delay = audioCtx.createDelay(1.0);
         delay.delayTime.value = 0.26;
         const feedback = audioCtx.createGain();
@@ -1284,7 +1218,6 @@
       function playMusicBoxNote(freq, startTime, duration, volume = 0.22) {
         if (!audioCtx || !freq) return;
 
-        // Fundamental bell tine
         const osc1 = audioCtx.createOscillator();
         const gain1 = audioCtx.createGain();
         osc1.type = "sine";
@@ -1301,7 +1234,6 @@
         osc1.start(startTime);
         osc1.stop(startTime + Math.max(0.6, duration * 2.0));
 
-        // Crystalline music-box overtone (2x & subtle 3x harmonic)
         const osc2 = audioCtx.createOscillator();
         const gain2 = audioCtx.createGain();
         osc2.type = "triangle";
@@ -1318,7 +1250,6 @@
         osc2.start(startTime);
         osc2.stop(startTime + Math.max(0.32, duration * 0.9));
 
-        // Delicate metallic pluck sparkle
         const osc3 = audioCtx.createOscillator();
         const gain3 = audioCtx.createGain();
         osc3.type = "sine";
@@ -1397,9 +1328,6 @@
         toggleAudio();
       });
 
-      /* =====================================================================
-         11. Theme Switching Button
-         ===================================================================== */
       const themeBtn = document.getElementById("themeBtn");
       const themeSwatch = document.getElementById("themeSwatch");
       const themeLabel = document.getElementById("themeLabel");
@@ -1410,7 +1338,6 @@
         themeSwatch.style.background = theme.swatch;
         themeLabel.textContent = `: ${theme.name}`;
         rebuildThemeAssets();
-        // Smoothly re-sparkle tree base and add festive burst around the center
         spawnStardust(treeCenterX, treeBaseY - treeHeight * 0.55, 24, true);
       }
 
@@ -1419,9 +1346,6 @@
         applyTheme(currentThemeIndex + 1);
       });
 
-      /* =====================================================================
-         12. Initialize & Run
-         ===================================================================== */
       window.addEventListener("resize", resize);
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) {
@@ -1437,3 +1361,5 @@
   </script>
 </body>
 </html>
+
+```
